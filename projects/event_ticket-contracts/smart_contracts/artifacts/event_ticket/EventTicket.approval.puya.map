@@ -1,0 +1,1241 @@
+{
+  "version": 3,
+  "sources": [
+    "../../event_ticket/contract.py"
+  ],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAOQ;AAAkB;;AAAlB;AACA;AAAoB;AAApB;AACA;AAAyB;AAAzB;AACA;AAAiB;;AAAjB;AANR;;AAAA;;;AAAA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;;;;;;AAAA;;;AAAA;;;;;;AAAA;;;;;;;;;;;AAQK;;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;;;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAGU;AAAA;AAAA;AAAA;AAAmB;;AAAnB;AAAP;AACA;AAAA;;AAAA;AACA;AAAA;;AAAA;AACA;AAAA;AAAA;AACA;AAAiB;;AAAjB;AAPH;AAAA;AASA;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAGU;AAAA;AAAA;AAAA;AAAP;AAAA;AACO;;AAAA;;AAAkB;AAAA;AAAA;AAAA;AAAlB;AAAA;;AAAA;AAAP;AACO;;AAAA;;AAAoB;;AAApB;AAAP;AAGA;AACa;AAAA;AAAA;AAAA;;;;;AADb;;;AAGQ;;;AAHR;AAO0B;AAA1B;AAAA;AAAA;AAAA;AAfH;AAAA",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "algopy.arc4.ARC4Contract.approval_program",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 0 1 8"
+    },
+    "6": {
+      "op": "bytecblock \"tickets_available\" \"event_name\" \"ticket_price\" \"organizer\""
+    },
+    "60": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "62": {
+      "op": "bnz main_after_if_else@2",
+      "stack_out": []
+    },
+    "65": {
+      "op": "bytec_1 // \"event_name\"",
+      "defined_out": [
+        "\"event_name\""
+      ],
+      "stack_out": [
+        "\"event_name\""
+      ]
+    },
+    "66": {
+      "op": "pushbytes \"\"",
+      "defined_out": [
+        "\"\"",
+        "\"event_name\""
+      ],
+      "stack_out": [
+        "\"event_name\"",
+        "\"\""
+      ]
+    },
+    "68": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "69": {
+      "op": "bytec_2 // \"ticket_price\"",
+      "defined_out": [
+        "\"ticket_price\""
+      ],
+      "stack_out": [
+        "\"ticket_price\""
+      ]
+    },
+    "70": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "\"ticket_price\"",
+        "0"
+      ],
+      "stack_out": [
+        "\"ticket_price\"",
+        "0"
+      ]
+    },
+    "71": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "72": {
+      "op": "bytec_0 // \"tickets_available\"",
+      "defined_out": [
+        "\"tickets_available\""
+      ],
+      "stack_out": [
+        "\"tickets_available\""
+      ]
+    },
+    "73": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "\"tickets_available\"",
+        "0"
+      ]
+    },
+    "74": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "75": {
+      "op": "bytec_3 // \"organizer\"",
+      "defined_out": [
+        "\"organizer\""
+      ],
+      "stack_out": [
+        "\"organizer\""
+      ]
+    },
+    "76": {
+      "op": "global ZeroAddress",
+      "defined_out": [
+        "\"organizer\"",
+        "tmp%0#2"
+      ],
+      "stack_out": [
+        "\"organizer\"",
+        "tmp%0#2"
+      ]
+    },
+    "78": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "79": {
+      "block": "main_after_if_else@2",
+      "stack_in": [],
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "81": {
+      "op": "bz main___algopy_default_create@11",
+      "stack_out": []
+    },
+    "84": {
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "86": {
+      "op": "!",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "87": {
+      "error": "OnCompletion must be NoOp",
+      "op": "assert // OnCompletion must be NoOp",
+      "stack_out": []
+    },
+    "88": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "90": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "91": {
+      "op": "pushbytess 0xc3a008a4 0x653680b8 // method \"create_event(string,uint64,uint64)void\", method \"buy_ticket(pay)void\"",
+      "defined_out": [
+        "Method(buy_ticket(pay)void)",
+        "Method(create_event(string,uint64,uint64)void)"
+      ],
+      "stack_out": [
+        "Method(create_event(string,uint64,uint64)void)",
+        "Method(buy_ticket(pay)void)"
+      ]
+    },
+    "103": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(buy_ticket(pay)void)",
+        "Method(create_event(string,uint64,uint64)void)",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "Method(create_event(string,uint64,uint64)void)",
+        "Method(buy_ticket(pay)void)",
+        "tmp%6#0"
+      ]
+    },
+    "106": {
+      "op": "match create_event buy_ticket",
+      "stack_out": []
+    },
+    "112": {
+      "op": "err"
+    },
+    "113": {
+      "block": "main___algopy_default_create@11",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "tmp%7#0"
+      ]
+    },
+    "115": {
+      "op": "!",
+      "defined_out": [
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0"
+      ]
+    },
+    "116": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%8#0",
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%8#0",
+        "tmp%9#0"
+      ]
+    },
+    "118": {
+      "op": "!",
+      "defined_out": [
+        "tmp%10#0",
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0",
+        "tmp%10#0"
+      ]
+    },
+    "119": {
+      "op": "&&",
+      "defined_out": [
+        "tmp%11#0"
+      ],
+      "stack_out": [
+        "tmp%11#0"
+      ]
+    },
+    "120": {
+      "error": "OnCompletion must be NoOp && can only call when creating",
+      "op": "assert // OnCompletion must be NoOp && can only call when creating",
+      "stack_out": []
+    },
+    "121": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "122": {
+      "op": "return",
+      "stack_out": []
+    },
+    "123": {
+      "subroutine": "smart_contracts.event_ticket.contract.EventTicket.create_event[routing]",
+      "params": {},
+      "block": "create_event",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "126": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "127": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)",
+        "0"
+      ]
+    },
+    "128": {
+      "error": "invalid array length header",
+      "op": "extract_uint16 // on error: invalid array length header",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "129": {
+      "op": "pushint 2 // 2",
+      "defined_out": [
+        "2",
+        "aggregate%array_length%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "aggregate%array_length%0#0",
+        "2"
+      ]
+    },
+    "131": {
+      "op": "+",
+      "defined_out": [
+        "add%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "add%0#0"
+      ]
+    },
+    "132": {
+      "op": "dig 1",
+      "stack_out": [
+        "tmp%0#0",
+        "add%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "134": {
+      "op": "len",
+      "defined_out": [
+        "add%0#0",
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "add%0#0",
+        "len%0#0"
+      ]
+    },
+    "135": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "eq%0#0"
+      ]
+    },
+    "136": {
+      "error": "invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
+      "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "137": {
+      "op": "extract 2 0",
+      "defined_out": [
+        "name#0"
+      ],
+      "stack_out": [
+        "name#0"
+      ]
+    },
+    "140": {
+      "op": "txna ApplicationArgs 2",
+      "defined_out": [
+        "name#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "name#0",
+        "tmp%2#0"
+      ]
+    },
+    "143": {
+      "op": "dup",
+      "defined_out": [
+        "name#0",
+        "tmp%2#0",
+        "tmp%2#0 (copy)"
+      ],
+      "stack_out": [
+        "name#0",
+        "tmp%2#0",
+        "tmp%2#0 (copy)"
+      ]
+    },
+    "144": {
+      "op": "len",
+      "defined_out": [
+        "len%1#0",
+        "name#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "name#0",
+        "tmp%2#0",
+        "len%1#0"
+      ]
+    },
+    "145": {
+      "op": "intc_2 // 8",
+      "defined_out": [
+        "8",
+        "len%1#0",
+        "name#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "name#0",
+        "tmp%2#0",
+        "len%1#0",
+        "8"
+      ]
+    },
+    "146": {
+      "op": "==",
+      "defined_out": [
+        "eq%1#0",
+        "name#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "name#0",
+        "tmp%2#0",
+        "eq%1#0"
+      ]
+    },
+    "147": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "name#0",
+        "tmp%2#0"
+      ]
+    },
+    "148": {
+      "op": "btoi",
+      "defined_out": [
+        "name#0",
+        "price#0"
+      ],
+      "stack_out": [
+        "name#0",
+        "price#0"
+      ]
+    },
+    "149": {
+      "op": "txna ApplicationArgs 3",
+      "defined_out": [
+        "name#0",
+        "price#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "tmp%4#0"
+      ]
+    },
+    "152": {
+      "op": "dup",
+      "defined_out": [
+        "name#0",
+        "price#0",
+        "tmp%4#0",
+        "tmp%4#0 (copy)"
+      ],
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "tmp%4#0",
+        "tmp%4#0 (copy)"
+      ]
+    },
+    "153": {
+      "op": "len",
+      "defined_out": [
+        "len%2#0",
+        "name#0",
+        "price#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "tmp%4#0",
+        "len%2#0"
+      ]
+    },
+    "154": {
+      "op": "intc_2 // 8",
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "tmp%4#0",
+        "len%2#0",
+        "8"
+      ]
+    },
+    "155": {
+      "op": "==",
+      "defined_out": [
+        "eq%2#0",
+        "name#0",
+        "price#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "tmp%4#0",
+        "eq%2#0"
+      ]
+    },
+    "156": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "tmp%4#0"
+      ]
+    },
+    "157": {
+      "op": "btoi",
+      "defined_out": [
+        "name#0",
+        "price#0",
+        "supply#0"
+      ],
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "supply#0"
+      ]
+    },
+    "158": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "supply#0",
+        "0"
+      ]
+    },
+    "159": {
+      "op": "bytec_1 // \"event_name\"",
+      "defined_out": [
+        "\"event_name\"",
+        "0",
+        "name#0",
+        "price#0",
+        "supply#0"
+      ],
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "supply#0",
+        "0",
+        "\"event_name\""
+      ]
+    },
+    "160": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "name#0",
+        "price#0",
+        "supply#0"
+      ],
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "supply#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "161": {
+      "error": "check self.event_name exists",
+      "op": "assert // check self.event_name exists",
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "supply#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "162": {
+      "op": "pushbytes \"\"",
+      "defined_out": [
+        "\"\"",
+        "maybe_value%0#0",
+        "name#0",
+        "price#0",
+        "supply#0"
+      ],
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "supply#0",
+        "maybe_value%0#0",
+        "\"\""
+      ]
+    },
+    "164": {
+      "op": "==",
+      "defined_out": [
+        "name#0",
+        "price#0",
+        "supply#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "supply#0",
+        "tmp%0#1"
+      ]
+    },
+    "165": {
+      "error": "Event already exists",
+      "op": "assert // Event already exists",
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "supply#0"
+      ]
+    },
+    "166": {
+      "op": "bytec_1 // \"event_name\"",
+      "stack_out": [
+        "name#0",
+        "price#0",
+        "supply#0",
+        "\"event_name\""
+      ]
+    },
+    "167": {
+      "op": "uncover 3",
+      "stack_out": [
+        "price#0",
+        "supply#0",
+        "\"event_name\"",
+        "name#0"
+      ]
+    },
+    "169": {
+      "op": "app_global_put",
+      "stack_out": [
+        "price#0",
+        "supply#0"
+      ]
+    },
+    "170": {
+      "op": "bytec_2 // \"ticket_price\"",
+      "defined_out": [
+        "\"ticket_price\"",
+        "price#0",
+        "supply#0"
+      ],
+      "stack_out": [
+        "price#0",
+        "supply#0",
+        "\"ticket_price\""
+      ]
+    },
+    "171": {
+      "op": "uncover 2",
+      "stack_out": [
+        "supply#0",
+        "\"ticket_price\"",
+        "price#0"
+      ]
+    },
+    "173": {
+      "op": "app_global_put",
+      "stack_out": [
+        "supply#0"
+      ]
+    },
+    "174": {
+      "op": "bytec_0 // \"tickets_available\"",
+      "defined_out": [
+        "\"tickets_available\"",
+        "supply#0"
+      ],
+      "stack_out": [
+        "supply#0",
+        "\"tickets_available\""
+      ]
+    },
+    "175": {
+      "op": "swap",
+      "stack_out": [
+        "\"tickets_available\"",
+        "supply#0"
+      ]
+    },
+    "176": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "177": {
+      "op": "bytec_3 // \"organizer\"",
+      "defined_out": [
+        "\"organizer\""
+      ],
+      "stack_out": [
+        "\"organizer\""
+      ]
+    },
+    "178": {
+      "op": "txn Sender",
+      "defined_out": [
+        "\"organizer\"",
+        "tmp%1#1"
+      ],
+      "stack_out": [
+        "\"organizer\"",
+        "tmp%1#1"
+      ]
+    },
+    "180": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "181": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "182": {
+      "op": "return",
+      "stack_out": []
+    },
+    "183": {
+      "subroutine": "smart_contracts.event_ticket.contract.EventTicket.buy_ticket[routing]",
+      "params": {},
+      "block": "buy_ticket",
+      "stack_in": [],
+      "op": "txn GroupIndex",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "185": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "1"
+      ]
+    },
+    "186": {
+      "op": "-",
+      "defined_out": [
+        "payment#0"
+      ],
+      "stack_out": [
+        "payment#0"
+      ]
+    },
+    "187": {
+      "op": "dup",
+      "defined_out": [
+        "payment#0",
+        "payment#0 (copy)"
+      ],
+      "stack_out": [
+        "payment#0",
+        "payment#0 (copy)"
+      ]
+    },
+    "188": {
+      "op": "gtxns TypeEnum",
+      "defined_out": [
+        "gtxn_type%0#0",
+        "payment#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "gtxn_type%0#0"
+      ]
+    },
+    "190": {
+      "op": "intc_1 // pay",
+      "defined_out": [
+        "gtxn_type%0#0",
+        "pay",
+        "payment#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "gtxn_type%0#0",
+        "pay"
+      ]
+    },
+    "191": {
+      "op": "==",
+      "defined_out": [
+        "gtxn_type_matches%0#0",
+        "payment#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "gtxn_type_matches%0#0"
+      ]
+    },
+    "192": {
+      "error": "transaction type is pay",
+      "op": "assert // transaction type is pay",
+      "stack_out": [
+        "payment#0"
+      ]
+    },
+    "193": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "payment#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "0"
+      ]
+    },
+    "194": {
+      "op": "bytec_0 // \"tickets_available\"",
+      "defined_out": [
+        "\"tickets_available\"",
+        "0",
+        "payment#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "0",
+        "\"tickets_available\""
+      ]
+    },
+    "195": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%0#0",
+        "maybe_value%0#0",
+        "payment#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0",
+        "maybe_exists%0#0"
+      ]
+    },
+    "196": {
+      "error": "check self.tickets_available exists",
+      "op": "assert // check self.tickets_available exists",
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "197": {
+      "op": "dup",
+      "defined_out": [
+        "maybe_value%0#0",
+        "maybe_value%0#0 (copy)",
+        "payment#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0",
+        "maybe_value%0#0 (copy)"
+      ]
+    },
+    "198": {
+      "error": "Tickets sold out",
+      "op": "assert // Tickets sold out",
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0"
+      ]
+    },
+    "199": {
+      "op": "dig 1",
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0",
+        "payment#0 (copy)"
+      ]
+    },
+    "201": {
+      "op": "gtxns Amount",
+      "defined_out": [
+        "maybe_value%0#0",
+        "payment#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0",
+        "tmp%1#0"
+      ]
+    },
+    "203": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0",
+        "tmp%1#0",
+        "0"
+      ]
+    },
+    "204": {
+      "op": "bytec_2 // \"ticket_price\"",
+      "defined_out": [
+        "\"ticket_price\"",
+        "0",
+        "maybe_value%0#0",
+        "payment#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0",
+        "tmp%1#0",
+        "0",
+        "\"ticket_price\""
+      ]
+    },
+    "205": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%1#0",
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "payment#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0",
+        "tmp%1#0",
+        "maybe_value%1#0",
+        "maybe_exists%1#0"
+      ]
+    },
+    "206": {
+      "error": "check self.ticket_price exists",
+      "op": "assert // check self.ticket_price exists",
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0",
+        "tmp%1#0",
+        "maybe_value%1#0"
+      ]
+    },
+    "207": {
+      "op": "swap",
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "tmp%1#0"
+      ]
+    },
+    "208": {
+      "op": "dig 1",
+      "defined_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "maybe_value%1#0 (copy)",
+        "payment#0",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "tmp%1#0",
+        "maybe_value%1#0 (copy)"
+      ]
+    },
+    "210": {
+      "op": "==",
+      "defined_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "payment#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "tmp%2#0"
+      ]
+    },
+    "211": {
+      "error": "Incorrect ticket price",
+      "op": "assert // Incorrect ticket price",
+      "stack_out": [
+        "payment#0",
+        "maybe_value%0#0",
+        "maybe_value%1#0"
+      ]
+    },
+    "212": {
+      "op": "uncover 2",
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "payment#0"
+      ]
+    },
+    "214": {
+      "op": "gtxns Receiver",
+      "defined_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "tmp%3#0"
+      ]
+    },
+    "216": {
+      "op": "global CurrentApplicationAddress",
+      "defined_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "tmp%3#0",
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "tmp%3#0",
+        "tmp%4#0"
+      ]
+    },
+    "218": {
+      "op": "==",
+      "defined_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "tmp%5#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "tmp%5#0"
+      ]
+    },
+    "219": {
+      "error": "Payment must be to app",
+      "op": "assert // Payment must be to app",
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0"
+      ]
+    },
+    "220": {
+      "op": "itxn_begin"
+    },
+    "221": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "0"
+      ]
+    },
+    "222": {
+      "op": "bytec_3 // \"organizer\"",
+      "defined_out": [
+        "\"organizer\"",
+        "0",
+        "maybe_value%0#0",
+        "maybe_value%1#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "0",
+        "\"organizer\""
+      ]
+    },
+    "223": {
+      "op": "app_global_get_ex",
+      "defined_out": [
+        "maybe_exists%2#0",
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "maybe_value%2#0"
+      ],
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "maybe_value%2#0",
+        "maybe_exists%2#0"
+      ]
+    },
+    "224": {
+      "error": "check self.organizer exists",
+      "op": "assert // check self.organizer exists",
+      "stack_out": [
+        "maybe_value%0#0",
+        "maybe_value%1#0",
+        "maybe_value%2#0"
+      ]
+    },
+    "225": {
+      "op": "itxn_field Receiver"
+    },
+    "227": {
+      "op": "itxn_field Amount",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "229": {
+      "op": "intc_1 // pay",
+      "stack_out": [
+        "maybe_value%0#0",
+        "pay"
+      ]
+    },
+    "230": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "232": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "maybe_value%0#0",
+        "0"
+      ]
+    },
+    "233": {
+      "op": "itxn_field Fee",
+      "stack_out": [
+        "maybe_value%0#0"
+      ]
+    },
+    "235": {
+      "op": "itxn_submit"
+    },
+    "236": {
+      "op": "intc_1 // 1",
+      "stack_out": [
+        "maybe_value%0#0",
+        "1"
+      ]
+    },
+    "237": {
+      "op": "-",
+      "defined_out": [
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "tmp%6#0"
+      ]
+    },
+    "238": {
+      "op": "bytec_0 // \"tickets_available\"",
+      "stack_out": [
+        "tmp%6#0",
+        "\"tickets_available\""
+      ]
+    },
+    "239": {
+      "op": "swap",
+      "stack_out": [
+        "\"tickets_available\"",
+        "tmp%6#0"
+      ]
+    },
+    "240": {
+      "op": "app_global_put",
+      "stack_out": []
+    },
+    "241": {
+      "op": "intc_1 // 1",
+      "stack_out": [
+        "1"
+      ]
+    },
+    "242": {
+      "op": "return",
+      "stack_out": []
+    }
+  }
+}
