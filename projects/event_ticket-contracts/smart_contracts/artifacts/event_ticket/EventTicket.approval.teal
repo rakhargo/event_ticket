@@ -3,65 +3,68 @@
 
 // algopy.arc4.ARC4Contract.approval_program() -> uint64:
 main:
-    intcblock 0 1 8
-    bytecblock "tickets_available" "event_name" "ticket_price" "organizer"
+    intcblock 1 0 8 4
+    bytecblock "events_data" 0x151f7c75 "total_events"
     txn ApplicationID
     bnz main_after_if_else@2
-    // smart_contracts/event_ticket/contract.py:7-8
-    // # Global states
-    // self.event_name = String()
-    bytec_1 // "event_name"
-    pushbytes ""
-    app_global_put
-    // smart_contracts/event_ticket/contract.py:9
-    // self.ticket_price = UInt64(0)
-    bytec_2 // "ticket_price"
-    intc_0 // 0
-    app_global_put
-    // smart_contracts/event_ticket/contract.py:10
-    // self.tickets_available = UInt64(0)
-    bytec_0 // "tickets_available"
-    intc_0 // 0
-    app_global_put
-    // smart_contracts/event_ticket/contract.py:11
-    // self.organizer = Account()
-    bytec_3 // "organizer"
-    global ZeroAddress
+    // smart_contracts/event_ticket/contract.py:14-15
+    // # Global Storage
+    // self.total_events = GlobalState(UInt64(0))
+    bytec_2 // "total_events"
+    intc_1 // 0
     app_global_put
 
 main_after_if_else@2:
-    // smart_contracts/event_ticket/contract.py:5
+    // smart_contracts/event_ticket/contract.py:12
     // class EventTicket(ARC4Contract):
     txn NumAppArgs
-    bz main___algopy_default_create@11
+    bz main___algopy_default_create@16
+    pushbytes 0xedb7f872 // method "initialize_event_asa(string,string,uint64)uint64"
+    txna ApplicationArgs 0
+    match main_initialize_event_asa_route@5
+
+main_switch_case_next@6:
+    // smart_contracts/event_ticket/contract.py:12
+    // class EventTicket(ARC4Contract):
     txn OnCompletion
     !
     assert // OnCompletion must be NoOp
     txn ApplicationID
     assert
-    pushbytess 0xc3a008a4 0x653680b8 // method "create_event(string,uint64,uint64)void", method "buy_ticket(pay)void"
+    pushbytess 0xba6818bf 0x6e9a99d6 0x6dd9d945 0x3d1688b9 0x461b27c6 // method "finalize_event_box(uint64,uint64)uint64", method "buy_ticket(uint64,pay,uint64)uint64", method "redeem_ticket(axfer,uint64)string", method "get_event_details(uint64)(address,uint64,uint64,uint64,uint64,uint64)", method "get_my_events()uint64"
     txna ApplicationArgs 0
-    match create_event buy_ticket
+    match finalize_event_box buy_ticket redeem_ticket get_event_details get_my_events
     err
 
-main___algopy_default_create@11:
+main_initialize_event_asa_route@5:
+    // smart_contracts/event_ticket/contract.py:22
+    // @abimethod(allow_actions=['OptIn'])
+    txn OnCompletion
+    intc_0 // OptIn
+    ==
+    txn ApplicationID
+    &&
+    assert // OnCompletion must be OptIn && can only call when not creating
+    b initialize_event_asa
+
+main___algopy_default_create@16:
     txn OnCompletion
     !
     txn ApplicationID
     !
     &&
     assert // OnCompletion must be NoOp && can only call when creating
-    intc_1 // 1
+    intc_0 // 1
     return
 
 
-// smart_contracts.event_ticket.contract.EventTicket.create_event[routing]() -> void:
-create_event:
-    // smart_contracts/event_ticket/contract.py:13
-    // @abimethod()
+// smart_contracts.event_ticket.contract.EventTicket.initialize_event_asa[routing]() -> void:
+initialize_event_asa:
+    // smart_contracts/event_ticket/contract.py:22
+    // @abimethod(allow_actions=['OptIn'])
     txna ApplicationArgs 1
     dup
-    intc_0 // 0
+    intc_1 // 0
     extract_uint16 // on error: invalid array length header
     pushint 2 // 2
     +
@@ -72,11 +75,15 @@ create_event:
     extract 2 0
     txna ApplicationArgs 2
     dup
+    intc_1 // 0
+    extract_uint16 // on error: invalid array length header
+    pushint 2 // 2
+    +
+    dig 1
     len
-    intc_2 // 8
     ==
-    assert // invalid number of bytes for arc4.uint64
-    btoi
+    assert // invalid number of bytes for arc4.dynamic_array<arc4.uint8>
+    extract 2 0
     txna ApplicationArgs 3
     dup
     len
@@ -84,122 +91,559 @@ create_event:
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
-    // smart_contracts/event_ticket/contract.py:16
-    // assert self.event_name == String(), "Event already exists"
-    intc_0 // 0
-    bytec_1 // "event_name"
-    app_global_get_ex
-    assert // check self.event_name exists
-    pushbytes ""
-    ==
-    assert // Event already exists
-    // smart_contracts/event_ticket/contract.py:17
-    // self.event_name = name
-    bytec_1 // "event_name"
+    // smart_contracts/event_ticket/contract.py:28
+    // assert supply > UInt64(0), "Supply harus lebih dari nol"
+    dup
+    assert // Supply harus lebih dari nol
+    // smart_contracts/event_ticket/contract.py:30-39
+    // # 1. Inner Transaction: Buat ASA Tiket Baru
+    // result = itxn.AssetConfig(
+    //     total=supply,
+    //     asset_name=name,
+    //     unit_name=symbol,
+    //     decimals=UInt64(0),
+    //     clawback=Global.current_application_address,
+    //     manager=Global.current_application_address,
+    //     reserve=Global.current_application_address
+    // ).submit()
+    itxn_begin
+    // smart_contracts/event_ticket/contract.py:36
+    // clawback=Global.current_application_address,
+    global CurrentApplicationAddress
+    // smart_contracts/event_ticket/contract.py:37-38
+    // manager=Global.current_application_address,
+    // reserve=Global.current_application_address
+    dupn 2
+    itxn_field ConfigAssetReserve
+    itxn_field ConfigAssetManager
+    itxn_field ConfigAssetClawback
+    // smart_contracts/event_ticket/contract.py:35
+    // decimals=UInt64(0),
+    intc_1 // 0
+    itxn_field ConfigAssetDecimals
+    swap
+    itxn_field ConfigAssetUnitName
+    swap
+    itxn_field ConfigAssetName
+    dup
+    itxn_field ConfigAssetTotal
+    // smart_contracts/event_ticket/contract.py:30-31
+    // # 1. Inner Transaction: Buat ASA Tiket Baru
+    // result = itxn.AssetConfig(
+    pushint 3 // acfg
+    itxn_field TypeEnum
+    intc_1 // 0
+    itxn_field Fee
+    // smart_contracts/event_ticket/contract.py:30-39
+    // # 1. Inner Transaction: Buat ASA Tiket Baru
+    // result = itxn.AssetConfig(
+    //     total=supply,
+    //     asset_name=name,
+    //     unit_name=symbol,
+    //     decimals=UInt64(0),
+    //     clawback=Global.current_application_address,
+    //     manager=Global.current_application_address,
+    //     reserve=Global.current_application_address
+    // ).submit()
+    itxn_submit
+    itxn CreatedAssetID
+    // smart_contracts/event_ticket/contract.py:43-48
+    // # 2. Inner Transaction: Opt-In Kontrak ke ASA yang baru dibuat (Wajib)
+    // itxn.AssetTransfer(
+    //     xfer_asset=Asset(new_asa_id),
+    //     asset_receiver=Global.current_application_address,
+    //     asset_amount=0
+    // ).submit()
+    itxn_begin
+    // smart_contracts/event_ticket/contract.py:46
+    // asset_receiver=Global.current_application_address,
+    global CurrentApplicationAddress
+    // smart_contracts/event_ticket/contract.py:47
+    // asset_amount=0
+    intc_1 // 0
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    dup
+    itxn_field XferAsset
+    // smart_contracts/event_ticket/contract.py:43-44
+    // # 2. Inner Transaction: Opt-In Kontrak ke ASA yang baru dibuat (Wajib)
+    // itxn.AssetTransfer(
+    intc_3 // axfer
+    itxn_field TypeEnum
+    intc_1 // 0
+    itxn_field Fee
+    // smart_contracts/event_ticket/contract.py:43-48
+    // # 2. Inner Transaction: Opt-In Kontrak ke ASA yang baru dibuat (Wajib)
+    // itxn.AssetTransfer(
+    //     xfer_asset=Asset(new_asa_id),
+    //     asset_receiver=Global.current_application_address,
+    //     asset_amount=0
+    // ).submit()
+    itxn_submit
+    // smart_contracts/event_ticket/contract.py:53
+    // organizer=Txn.sender,
+    txn Sender
+    // smart_contracts/event_ticket/contract.py:54
+    // price=UInt64(0), # Nilai default, diisi di step 2
+    intc_1 // 0
+    // smart_contracts/event_ticket/contract.py:50-59
+    // # 3. Membuat Box: Menyediakan semua field Struct untuk inisialisasi Box
+    // # Kunci Box adalah new_asa_id
+    // event_data = EventData(
+    //     organizer=Txn.sender,
+    //     price=UInt64(0), # Nilai default, diisi di step 2
+    //     supply=supply,  # Stok awal
+    //     tickets_available=supply, # Stok saat ini
+    //     asa_id=new_asa_id,
+    //     is_active=UInt64(0) # Tandai belum aktif
+    // )
+    itob
+    swap
+    dig 1
+    concat
     uncover 3
-    app_global_put
-    // smart_contracts/event_ticket/contract.py:18
-    // self.ticket_price = price
-    bytec_2 // "ticket_price"
+    itob
+    swap
+    dig 1
+    concat
+    swap
+    concat
     uncover 2
-    app_global_put
-    // smart_contracts/event_ticket/contract.py:19
-    // self.tickets_available = supply
-    bytec_0 // "tickets_available"
+    itob
+    swap
+    dig 1
+    concat
+    uncover 2
+    concat
+    // smart_contracts/event_ticket/contract.py:61
+    // self.events_data[new_asa_id] = event_data.copy()
+    bytec_0 // "events_data"
+    dig 2
+    concat
+    swap
+    box_put
+    // smart_contracts/event_ticket/contract.py:22
+    // @abimethod(allow_actions=['OptIn'])
+    bytec_1 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
+
+
+// smart_contracts.event_ticket.contract.EventTicket.finalize_event_box[routing]() -> void:
+finalize_event_box:
+    // smart_contracts/event_ticket/contract.py:67
+    // @abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    dup
+    btoi
+    txna ApplicationArgs 2
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    // smart_contracts/event_ticket/contract.py:77-78
+    // # 1. Ambil Data Event dari BoxMap (Box sudah dibuat di step 1)
+    // exists = self.events_data.maybe(asa_id)[1]
+    swap
+    itob
+    bytec_0 // "events_data"
+    swap
+    concat
+    dup
+    box_len
+    bury 1
+    // smart_contracts/event_ticket/contract.py:79
+    // assert exists, "ASA ID belum diinisialisasi oleh initialize_event_asa."
+    assert // ASA ID belum diinisialisasi oleh initialize_event_asa.
+    // smart_contracts/event_ticket/contract.py:81
+    // event_data = self.events_data.maybe(asa_id)[0].copy()
+    dup
+    box_get
+    pop
+    // smart_contracts/event_ticket/contract.py:82
+    // assert event_data.is_active == UInt64(0), "Event sudah diinisialisasi."
+    dup
+    pushint 64 // 64
+    extract_uint64
+    !
+    assert // Event sudah diinisialisasi.
+    // smart_contracts/event_ticket/contract.py:83
+    // assert event_data.organizer == Txn.sender, "Hanya Organizer yang dapat menyelesaikan inisialisasi."
+    dup
+    extract 0 32
+    txn Sender
+    ==
+    assert // Hanya Organizer yang dapat menyelesaikan inisialisasi.
+    // smart_contracts/event_ticket/contract.py:85-86
+    // # 2. Finalisasi Data Box
+    // event_data.price = price
+    uncover 2
+    replace2 32
+    // smart_contracts/event_ticket/contract.py:87
+    // event_data.is_active = UInt64(1) # Tandai sebagai aktif
+    intc_0 // 1
+    itob
+    replace2 64
+    // smart_contracts/event_ticket/contract.py:89-90
+    // # 3. Simpan kembali Box yang sudah dimodifikasi
+    // self.events_data[asa_id] = event_data.copy()
+    box_put
+    // smart_contracts/event_ticket/contract.py:92-93
+    // # 4. Update Global State (Hitungan Event)
+    // self.total_events.value += 1
+    intc_1 // 0
+    bytec_2 // "total_events"
+    app_global_get_ex
+    assert // check self.total_events exists
+    intc_0 // 1
+    +
+    bytec_2 // "total_events"
     swap
     app_global_put
-    // smart_contracts/event_ticket/contract.py:20
-    // self.organizer = Txn.sender
-    bytec_3 // "organizer"
-    txn Sender
-    app_global_put
-    // smart_contracts/event_ticket/contract.py:13
-    // @abimethod()
-    intc_1 // 1
+    // smart_contracts/event_ticket/contract.py:67
+    // @abimethod
+    bytec_1 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
     return
 
 
 // smart_contracts.event_ticket.contract.EventTicket.buy_ticket[routing]() -> void:
 buy_ticket:
-    // smart_contracts/event_ticket/contract.py:22
-    // @abimethod()
+    // smart_contracts/event_ticket/contract.py:99
+    // @abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
     txn GroupIndex
-    intc_1 // 1
+    intc_0 // 1
     -
     dup
     gtxns TypeEnum
-    intc_1 // pay
+    intc_0 // pay
     ==
     assert // transaction type is pay
-    // smart_contracts/event_ticket/contract.py:25
-    // assert self.tickets_available > 0, "Tickets sold out"
-    intc_0 // 0
-    bytec_0 // "tickets_available"
-    app_global_get_ex
-    assert // check self.tickets_available exists
+    txna ApplicationArgs 2
     dup
-    assert // Tickets sold out
-    // smart_contracts/event_ticket/contract.py:26
-    // assert payment.amount == self.ticket_price, "Incorrect ticket price"
-    dig 1
-    gtxns Amount
-    intc_0 // 0
-    bytec_2 // "ticket_price"
-    app_global_get_ex
-    assert // check self.ticket_price exists
-    swap
-    dig 1
+    len
+    intc_2 // 8
     ==
-    assert // Incorrect ticket price
-    // smart_contracts/event_ticket/contract.py:27
-    // assert payment.receiver == Global.current_application_address, "Payment must be to app"
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/event_ticket/contract.py:109-110
+    // # 1. Ambil Data Event dari BoxMap
+    // exists = self.events_data.maybe(asa_id)[1]
+    dig 2
+    itob
+    bytec_0 // "events_data"
+    swap
+    concat
+    dup
+    box_len
+    bury 1
+    // smart_contracts/event_ticket/contract.py:111
+    // assert exists, "Event ASA ID tidak ditemukan."
+    assert // Event ASA ID tidak ditemukan.
+    // smart_contracts/event_ticket/contract.py:112
+    // event_data = self.events_data.maybe(asa_id)[0].copy()
+    dup
+    box_get
+    pop
+    // smart_contracts/event_ticket/contract.py:114
+    // assert event_data.is_active == UInt64(1), "Event belum aktif."
+    dup
+    pushint 64 // 64
+    extract_uint64
+    intc_0 // 1
+    ==
+    assert // Event belum aktif.
+    // smart_contracts/event_ticket/contract.py:116
+    // current_supply = event_data.tickets_available
+    dup
+    pushint 48 // 48
+    extract_uint64
+    // smart_contracts/event_ticket/contract.py:117
+    // price = event_data.price
+    dig 1
+    pushint 32 // 32
+    extract_uint64
+    // smart_contracts/event_ticket/contract.py:118
+    // organizer = event_data.organizer
+    dig 2
+    extract 0 32
+    // smart_contracts/event_ticket/contract.py:120-121
+    // # 2. Validasi Pembelian
+    // total_needed = qty * price
+    dig 5
     uncover 2
+    *
+    // smart_contracts/event_ticket/contract.py:122
+    // assert current_supply >= qty, "Stok tiket habis."
+    dig 2
+    dig 6
+    >=
+    assert // Stok tiket habis.
+    // smart_contracts/event_ticket/contract.py:123
+    // assert payment.receiver == Global.current_application_address, "Pembayaran harus ke alamat Platform."
+    dig 6
     gtxns Receiver
     global CurrentApplicationAddress
     ==
-    assert // Payment must be to app
-    // smart_contracts/event_ticket/contract.py:29-34
-    // # Transfer Algo payment to organizer
+    assert // Pembayaran harus ke alamat Platform.
+    // smart_contracts/event_ticket/contract.py:124
+    // assert payment.amount == total_needed, "Jumlah pembayaran salah."
+    uncover 6
+    gtxns Amount
+    dig 1
+    ==
+    assert // Jumlah pembayaran salah.
+    // smart_contracts/event_ticket/contract.py:126-130
+    // # 3. Inner Transaction: Transfer ALGO ke Organizer
     // itxn.Payment(
-    //     receiver=self.organizer,
-    //     amount=self.ticket_price,
-    //     fee=0,
+    //     receiver=organizer,
+    //     amount=total_needed
     // ).submit()
     itxn_begin
-    // smart_contracts/event_ticket/contract.py:31
-    // receiver=self.organizer,
-    intc_0 // 0
-    bytec_3 // "organizer"
-    app_global_get_ex
-    assert // check self.organizer exists
-    itxn_field Receiver
     itxn_field Amount
-    // smart_contracts/event_ticket/contract.py:29-30
-    // # Transfer Algo payment to organizer
+    itxn_field Receiver
+    // smart_contracts/event_ticket/contract.py:126-127
+    // # 3. Inner Transaction: Transfer ALGO ke Organizer
     // itxn.Payment(
-    intc_1 // pay
+    intc_0 // pay
     itxn_field TypeEnum
-    // smart_contracts/event_ticket/contract.py:33
-    // fee=0,
-    intc_0 // 0
+    intc_1 // 0
     itxn_field Fee
-    // smart_contracts/event_ticket/contract.py:29-34
-    // # Transfer Algo payment to organizer
+    // smart_contracts/event_ticket/contract.py:126-130
+    // # 3. Inner Transaction: Transfer ALGO ke Organizer
     // itxn.Payment(
-    //     receiver=self.organizer,
-    //     amount=self.ticket_price,
-    //     fee=0,
+    //     receiver=organizer,
+    //     amount=total_needed
     // ).submit()
     itxn_submit
-    // smart_contracts/event_ticket/contract.py:36-37
-    // # Reduce ticket count
-    // self.tickets_available -= UInt64(1)
-    intc_1 // 1
+    // smart_contracts/event_ticket/contract.py:132-137
+    // # 4. Inner Transaction: Transfer ASA Tiket ke Pembeli (Minting)
+    // itxn.AssetTransfer(
+    //     xfer_asset=Asset(asa_id),
+    //     asset_receiver=Txn.sender, # Pembeli (pengirim Txn group)
+    //     asset_amount=qty
+    // ).submit()
+    itxn_begin
+    // smart_contracts/event_ticket/contract.py:135
+    // asset_receiver=Txn.sender, # Pembeli (pengirim Txn group)
+    txn Sender
+    dig 4
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    uncover 4
+    itxn_field XferAsset
+    // smart_contracts/event_ticket/contract.py:132-133
+    // # 4. Inner Transaction: Transfer ASA Tiket ke Pembeli (Minting)
+    // itxn.AssetTransfer(
+    intc_3 // axfer
+    itxn_field TypeEnum
+    intc_1 // 0
+    itxn_field Fee
+    // smart_contracts/event_ticket/contract.py:132-137
+    // # 4. Inner Transaction: Transfer ASA Tiket ke Pembeli (Minting)
+    // itxn.AssetTransfer(
+    //     xfer_asset=Asset(asa_id),
+    //     asset_receiver=Txn.sender, # Pembeli (pengirim Txn group)
+    //     asset_amount=qty
+    // ).submit()
+    itxn_submit
+    // smart_contracts/event_ticket/contract.py:139-140
+    // # 5. Update Box: Kurangi stok tiket
+    // event_data.tickets_available -= qty
+    uncover 3
     -
-    bytec_0 // "tickets_available"
+    itob
+    replace2 48
+    // smart_contracts/event_ticket/contract.py:141
+    // self.events_data[asa_id] = event_data.copy()
     swap
-    app_global_put
-    // smart_contracts/event_ticket/contract.py:22
-    // @abimethod()
-    intc_1 // 1
+    dig 1
+    box_put
+    // smart_contracts/event_ticket/contract.py:143
+    // return event_data.tickets_available
+    extract 48 8
+    // smart_contracts/event_ticket/contract.py:99
+    // @abimethod
+    bytec_1 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
+
+
+// smart_contracts.event_ticket.contract.EventTicket.redeem_ticket[routing]() -> void:
+redeem_ticket:
+    // smart_contracts/event_ticket/contract.py:161
+    // @abimethod
+    txn GroupIndex
+    intc_0 // 1
+    -
+    dup
+    gtxns TypeEnum
+    intc_3 // axfer
+    ==
+    assert // transaction type is axfer
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/event_ticket/contract.py:170-171
+    // # 1. Validasi Transfer Tiket ke Kontrak
+    // ticket_asa_id = ticket_xfer.xfer_asset.id
+    dig 1
+    gtxns XferAsset
+    // smart_contracts/event_ticket/contract.py:173
+    // exists = self.events_data.maybe(ticket_asa_id)[1]
+    dup
+    itob
+    bytec_0 // "events_data"
+    swap
+    concat
+    dup
+    box_len
+    bury 1
+    // smart_contracts/event_ticket/contract.py:174
+    // assert exists, "Tiket event tidak valid atau tidak terdaftar di platform."
+    assert // Tiket event tidak valid atau tidak terdaftar di platform.
+    // smart_contracts/event_ticket/contract.py:176
+    // event_data = self.events_data.maybe(ticket_asa_id)[0].copy()
+    box_get
+    pop
+    // smart_contracts/event_ticket/contract.py:177
+    // assert event_data.is_active == UInt64(1), "Event belum aktif."
+    pushint 64 // 64
+    extract_uint64
+    intc_0 // 1
+    ==
+    assert // Event belum aktif.
+    // smart_contracts/event_ticket/contract.py:180
+    // assert ticket_xfer.asset_receiver == Global.current_application_address, "Penerima aset haruslah Platform ini."
+    dig 2
+    gtxns AssetReceiver
+    global CurrentApplicationAddress
+    ==
+    assert // Penerima aset haruslah Platform ini.
+    // smart_contracts/event_ticket/contract.py:181
+    // assert ticket_xfer.asset_amount == qty, "Jumlah redeem tidak sesuai."
+    uncover 2
+    gtxns AssetAmount
+    dig 2
+    ==
+    assert // Jumlah redeem tidak sesuai.
+    // smart_contracts/event_ticket/contract.py:152
+    // zero_address = Global.zero_address
+    global ZeroAddress
+    // smart_contracts/event_ticket/contract.py:154-159
+    // itxn.AssetTransfer(
+    //     xfer_asset=Asset(asset_id),
+    //     asset_amount=amount,
+    //     asset_sender=Global.current_application_address,
+    //     asset_receiver=zero_address
+    // ).submit()
+    itxn_begin
+    // smart_contracts/event_ticket/contract.py:157
+    // asset_sender=Global.current_application_address,
+    global CurrentApplicationAddress
+    itxn_field AssetSender
+    itxn_field AssetReceiver
+    itxn_field XferAsset
+    itxn_field AssetAmount
+    // smart_contracts/event_ticket/contract.py:154
+    // itxn.AssetTransfer(
+    intc_3 // axfer
+    itxn_field TypeEnum
+    intc_1 // 0
+    itxn_field Fee
+    // smart_contracts/event_ticket/contract.py:154-159
+    // itxn.AssetTransfer(
+    //     xfer_asset=Asset(asset_id),
+    //     asset_amount=amount,
+    //     asset_sender=Global.current_application_address,
+    //     asset_receiver=zero_address
+    // ).submit()
+    itxn_submit
+    // smart_contracts/event_ticket/contract.py:161
+    // @abimethod
+    pushbytes 0x151f7c75001d52656465656d2064616e204275726e2054696b65742073756b7365732e
+    log
+    intc_0 // 1
+    return
+
+
+// smart_contracts.event_ticket.contract.EventTicket.get_event_details[routing]() -> void:
+get_event_details:
+    // smart_contracts/event_ticket/contract.py:190
+    // @abimethod
+    txna ApplicationArgs 1
+    dup
+    len
+    intc_2 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/event_ticket/contract.py:193
+    // exists = self.events_data.maybe(asa_id)[1]
+    itob
+    bytec_0 // "events_data"
+    swap
+    concat
+    dup
+    box_len
+    bury 1
+    // smart_contracts/event_ticket/contract.py:194
+    // assert exists, "Event tidak ditemukan."
+    assert // Event tidak ditemukan.
+    // smart_contracts/event_ticket/contract.py:195
+    // event_data = self.events_data.maybe(asa_id)[0].copy()
+    box_get
+    pop
+    // smart_contracts/event_ticket/contract.py:190
+    // @abimethod
+    bytec_1 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
+    return
+
+
+// smart_contracts.event_ticket.contract.EventTicket.get_my_events[routing]() -> void:
+get_my_events:
+    // smart_contracts/event_ticket/contract.py:201
+    // return self.total_events.value
+    intc_1 // 0
+    bytec_2 // "total_events"
+    app_global_get_ex
+    assert // check self.total_events exists
+    // smart_contracts/event_ticket/contract.py:198
+    // @abimethod
+    itob
+    bytec_1 // 0x151f7c75
+    swap
+    concat
+    log
+    intc_0 // 1
     return
