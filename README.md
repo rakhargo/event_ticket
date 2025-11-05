@@ -1,45 +1,53 @@
-# event_ticket
+# 🎟️ AlgoTicket: Decentralized Event Ticketing on Algorand
 
-This starter full stack project has been generated using AlgoKit. See below for default getting started instructions.
 
-## Setup
 
-### Initial setup
-1. Clone this repository to your local machine.
-2. Ensure [Docker](https://www.docker.com/) is installed and operational. Then, install `AlgoKit` following this [guide](https://github.com/algorandfoundation/algokit-cli#install).
-3. Run `algokit project bootstrap all` in the project directory. This command sets up your environment by installing necessary dependencies, setting up a Python virtual environment, and preparing your `.env` file.
-4. In the case of a smart contract project, execute `algokit generate env-file -a target_network localnet` from the `event_ticket-contracts` directory to create a `.env.localnet` file with default configuration for `localnet`.
-5. To build your project, execute `algokit project run build`. This compiles your project and prepares it for running.
-6. For project-specific instructions, refer to the READMEs of the child projects:
-   - Smart Contracts: [event_ticket-contracts](projects/event_ticket-contracts/README.md)
-   - Frontend Application: [event_ticket-frontend](projects/event_ticket-frontend/README.md)
+---
 
-> This project is structured as a monorepo, refer to the [documentation](https://github.com/algorandfoundation/algokit-cli/blob/main/docs/features/project/run.md) to learn more about custom command orchestration via `algokit project run`.
+## 🚀 Project Description
 
-### Subsequently
+**AlgoTicket** is a **decentralized event ticketing platform** built on the **Algorand blockchain** using **Algorand Python (AlgoPy)** and **ARC4 Smart Contracts**.
 
-1. If you update to the latest source code and there are new dependencies, you will need to run `algokit project bootstrap all` again.
-2. Follow step 3 above.
+By utilizing Algorand Standard Assets (ASAs) as digital tickets, AlgoTicket eliminates fraud, prevents ticket scalping through controlled distribution (minting/burning), and ensures a transparent, secure, and verifiable ticketing process for both event organizers and attendees.
 
-## Tools
+The platform leverages Algorand's speed and low transaction costs to deliver an efficient dApp experience.
 
-This project makes use of Python and React to build Algorand smart contracts and to provide a base project configuration to develop frontends for your Algorand dApps and interactions with smart contracts. The following tools are in use:
+---
 
-- Algorand, AlgoKit, and AlgoKit Utils
-- Python dependencies including Poetry, Black, Ruff or Flake8, mypy, pytest, and pip-audit
-- React and related dependencies including AlgoKit Utils, Tailwind CSS, daisyUI, use-wallet, npm, jest, playwright, Prettier, ESLint, and Github Actions workflows for build validation
+## 💡 What It Does
 
-### VS Code
+AlgoTicket acts as a **smart contract-powered marketplace and issuance system** for event tickets.
 
-It has also been configured to have a productive dev experience out of the box in [VS Code](https://code.visualstudio.com/), see the [backend .vscode](./backend/.vscode) and [frontend .vscode](./frontend/.vscode) folders for more details.
+1.  **Event Creation:** An organizer defines a new event, which automatically creates a unique **Algorand Standard Asset (ASA)** to represent the tickets.
+2.  **Ticket Sale (Minting):** Attendees purchase tickets (ASAs) directly from the smart contract, paying the organizer in ALGO.
+3.  **Ticket Redemption (Burning):** When an attendee uses the ticket at the event, the ASA is 'burned' (sent to the zero address) via the contract's **clawback mechanism**, verifying its use and preventing reuse.
 
-## Integrating with smart contracts and application clients
+All event details (price, supply, availability) are stored securely on-chain using **Algorand Boxes**.
 
-Refer to the [event_ticket-contracts](projects/event_ticket-contracts/README.md) folder for overview of working with smart contracts, [projects/event_ticket-frontend](projects/event_ticket-frontend/README.md) for overview of the React project and the [projects/event_ticket-frontend/contracts](projects/event_ticket-frontend/src/contracts/README.md) folder for README on adding new smart contracts from backend as application clients on your frontend. The templates provided in these folders will help you get started.
-When you compile and generate smart contract artifacts, your frontend component will automatically generate typescript application clients from smart contract artifacts and move them to `frontend/src/contracts` folder, see [`generate:app-clients` in package.json](projects/event_ticket-frontend/package.json). Afterwards, you are free to import and use them in your frontend application.
+---
 
-The frontend starter also provides an example of interactions with your EventTicketClient in [`AppCalls.tsx`](projects/event_ticket-frontend/src/components/AppCalls.tsx) component by default.
+## ✨ Features
 
-## Next Steps
+This dApp provides a full lifecycle for decentralized event tickets:
 
-You can take this project and customize it to build your own decentralized applications on Algorand. Make sure to understand how to use AlgoKit and how to write smart contracts for Algorand before you start.
+| Feature | Description | Smart Contract Method |
+| :--- | :--- | :--- |
+| **🎫 ASA Ticket Issuance** | Creates a new, unique ASA for each event. The contract holds the necessary `Clawback`, `Manager`, and `Reserve` roles. | `initialize_event_asa` |
+| **💰 Price & Supply Setup** | Finalizes the event data (price, initial supply) stored in an Algorand **Box**, activating the event for sale. | `finalize_event_box` |
+| **💸 Secure Ticket Purchase** | Allows users to buy tickets by submitting a grouped transaction (Payment + App Call). The contract validates the payment amount and available supply, then **mints** the ticket ASA directly to the buyer. | `buy_ticket` |
+| **🔥 Ticket Redemption (Burn)** | Facilitates the secure "use" of a ticket. The attendee transfers the ticket ASA back to the contract, which then uses the `clawback` function to **burn** the ASA, making it unusable again. | `redeem_ticket` |
+| **📊 On-Chain Data Storage** | Event-specific data like price, organizer, and remaining supply are stored in a **BoxMap** for easy, secure, and on-chain retrieval. | `get_event_details` |
+
+---
+
+## 🔗 Deployed Smart Contract
+
+This smart contract is deployed on the **Algorand TestNet**.
+
+**Application ID:** `748999190`
+**Link:** **[https://lora.algokit.io/testnet/application/748999190](https://lora.algokit.io/testnet/application/748999190)**
+
+---
+        self.events_data[asa_id] = event_data.copy()
+
+        return event_data.tickets_available
