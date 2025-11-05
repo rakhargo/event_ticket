@@ -48,6 +48,3 @@ This smart contract is deployed on the **Algorand TestNet**.
 **Link:** **[https://lora.algokit.io/testnet/application/748999190](https://lora.algokit.io/testnet/application/748999190)**
 
 ---
-        self.events_data[asa_id] = event_data.copy()
-
-        return event_data.tickets_available
